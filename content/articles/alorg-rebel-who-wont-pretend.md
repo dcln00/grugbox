@@ -10,6 +10,9 @@ tags:
   - ghana
   - music
 category: profile
+narration:
+  src: /audio/articles/alorg-rebel-who-wont-pretend-e8ad229d26e63042.mp3
+  durationSeconds: 92
 ---
 
 AlorG was 19 when **Down I'm A Rebel** came out in 2024, and the EP did not behave like a debut. Eight tracks, no filler, mostly about betrayal and the specific tiredness of keeping your head up in an economy that keeps moving the goalposts.

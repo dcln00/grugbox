@@ -10,6 +10,9 @@ tags:
   - kumasi
   - highlife
 category: profile
+narration:
+  src: /audio/articles/beeztrapkotm-long-game-of-drill-b0d6141b589b1ac6.mp3
+  durationSeconds: 104
 ---
 
 When the Kumerica drill wave broke in 2020, the standard prediction was that it would burn out fast. **BeeztrapKOTM** is one of the reasons it didn't, mostly because he refused to treat it as a single sound. Drill bass slides on one side, Akan highlife and gospel street melody on the other, and a career built in the space between them.

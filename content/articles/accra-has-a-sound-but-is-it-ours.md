@@ -10,6 +10,9 @@ tags:
   - djs
   - music
 category: editorial
+narration:
+  src: /audio/articles/accra-has-a-sound-but-is-it-ours-76a6ab3b126924a2.mp3
+  durationSeconds: 371
 ---
 
 Drive through Osu at midnight on a Friday, or crawl past the roadside strip near Afrikiko, and the same familiar weight hangs in the air. Rolled-down car windows, open-air bar terraces and velvet-roped club entrances all hum at the same frequency: South African log drums, Lagos street-pop choruses, and the occasional hybrid tagged "Ghanaian Amapiano."

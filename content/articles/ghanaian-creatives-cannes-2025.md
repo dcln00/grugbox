@@ -9,6 +9,9 @@ tags:
   - ghana
   - culture
 category: feature
+narration:
+  src: /audio/articles/ghanaian-creatives-cannes-2025-44eaba13923ed774.mp3
+  durationSeconds: 234
 ---
 The Cannes Film Festival has wrapped up, and as always it was a busy stretch of cinema, red carpet moments, and industry buzz. But beyond the headlines, there is news closer to home too. Ghanaian creatives were on the ground at Cannes this year, and they were there to work.
 

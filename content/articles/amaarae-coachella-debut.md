@@ -8,6 +8,9 @@ tags:
   - performance
   - amaarae
 category: feature
+narration:
+  src: /audio/articles/amaarae-coachella-debut-109366d74b57958e.mp3
+  durationSeconds: 131
 ---
 Okay, so if you've been anywhere near a music playlist or a trending topic lately, you've probably heard the buzz about Amaarae. This Ghanaian-American artist is killing it on the global stage, and honestly, she's making Ghana proud.
 

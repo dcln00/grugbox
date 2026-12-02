@@ -89,6 +89,7 @@ article#article(v-if="post")
 
 						//- Article Markdown Content
 						div(class="flex-1 min-w-0 flex flex-col gap-8")
+							ArticleNarration(v-if="post.narration?.src && post.narration.durationSeconds > 0" :key="post.path + ':' + post.narration.src" :src="post.narration.src" :duration-seconds="post.narration.durationSeconds")
 							ContentRenderer(:value="post" class="prose max-w-none prose-p:text-base prose-p:text-zinc-500 prose-p:leading-relaxed prose-a:text-brand-accent prose-a:underline hover:prose-a:text-black prose-headings:text-black prose-headings:underline prose-headings:font-bold prose-headings:tracking-tight prose-img:rounded-none prose-img:mx-auto prose-img:block")
 							
 							//- Tags

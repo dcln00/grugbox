@@ -10,6 +10,9 @@ tags:
   - ayra starr
   - nfl
 category: feature
+narration:
+  src: /audio/articles/ayra-starr-first-african-artist-nfl-halftime-show-b756b36ba71d118e.mp3
+  durationSeconds: 117
 ---
 
 On Sunday, October 11, 2026, Nigerian singer-songwriter **Ayra Starr** became the first African artist to headline an NFL halftime show.

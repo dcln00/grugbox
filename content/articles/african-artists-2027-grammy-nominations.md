@@ -12,6 +12,9 @@ tags:
   - rocky dawuni
   - afrobeats
 category: feature
+narration:
+  src: /audio/articles/african-artists-2027-grammy-nominations-15a4294964364a9b.mp3
+  durationSeconds: 229
 ---
 
 The Recording Academy announced the nominations for the 69th Annual Grammy Awards on November 16, 2026, ahead of the ceremony on February 7, 2027 at the Crypto.com Arena in Los Angeles. 

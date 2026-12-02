@@ -9,6 +9,9 @@ tags:
   - ghana
   - music
 category: feature
+narration:
+  src: /audio/articles/black-sherif-iron-boy-tour-1ea4cfbdbe5c1d9b.mp3
+  durationSeconds: 187
 ---
 Black Sherif just wrapped up his "Iron Boy" tour, and let me tell you, it was a movie. The Konongo Zongo rapper played stages across North America and Europe and sold out venues in city after city.
 

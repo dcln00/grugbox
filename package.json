@@ -9,6 +9,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
+    "narration:generate": "node scripts/narration/generate.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run"
@@ -33,9 +34,11 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@nuxtjs/mdc": "^0.23.1",
     "@tailwindcss/typography": "^0.5.20",
     "@types/cloudflare-turnstile": "^0.2.2",
     "pug": "^3.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "yaml": "^2.9.1"
   }
 }

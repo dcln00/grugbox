@@ -10,6 +10,9 @@ tags:
   - r&b
   - alte
 category: profile
+narration:
+  src: /audio/articles/mellissa-owning-everything-0bb3a177b0999db9.mp3
+  durationSeconds: 105
 ---
 
 "Afro-Sexy" is not a real genre, which is part of why it works as a label for what **Mellissa** does. Born Melissa Adjua Montgomery, she sings, writes and produces her own records, and she directs the visual side too. In the Ghanaian industry that still makes her unusual rather than standard.

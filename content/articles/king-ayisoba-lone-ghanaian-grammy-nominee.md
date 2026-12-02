@@ -12,6 +12,9 @@ tags:
   - rocky dawuni
   - grammys
 category: feature
+narration:
+  src: /audio/articles/king-ayisoba-lone-ghanaian-grammy-nominee-290e4b23320edaf6.mp3
+  durationSeconds: 173
 ---
 
 Every November, the Ghanaian music scene goes through the same ritual. The Recording Academy publishes its Grammy nominations, local social media runs an audit of who submitted what, and the timeline splits into arguments over why Accra's biggest hitmakers were left off the ballot.

@@ -8,6 +8,9 @@ tags:
   - performance
   - moliy
 category: feature
+narration:
+  src: /audio/articles/moliy-at-the-bets-efc6a24b614b25a4.mp3
+  durationSeconds: 167
 ---
 Okay, so if you weren't already in the loop, let's talk about Moliy at the recent BET Awards. Our very own Ghanaian artist, Moliy, took the global stage, and it isn't just about a cool outfit, though she definitely brought the fashion. This moment is a real win for Ghana, and here's why.
 

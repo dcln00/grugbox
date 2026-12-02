@@ -10,6 +10,9 @@ tags:
   - lagos
   - music
 category: editorial
+narration:
+  src: /audio/articles/alte-second-act-819d1a6668eaa324.mp3
+  durationSeconds: 356
 ---
 
 When Ghanaian multi-disciplinary collective **SuperJazzClub** released the remix of their single "WICKED" with Nigerian Alté progenitor **Cruel Santino**, it played like a diplomatic handshake between two distinct creative universes.

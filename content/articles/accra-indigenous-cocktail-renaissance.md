@@ -10,6 +10,9 @@ tags:
   - cocktails
   - lifestyle
 category: editorial
+narration:
+  src: /audio/articles/accra-indigenous-cocktail-renaissance-4223e7cd306c33cf.mp3
+  durationSeconds: 327
 ---
 
 For decades, the story of luxury hospitality in West Africa followed a predictable, colonial script: if you wanted a serious cocktail in Accra, you ordered imported spirits. You asked for Scottish single malts, French cognacs, or London dry gins, poured over clear ice according to specifications perfected in Mayfair or Manhattan. Local spirits were largely absent from upscale backbars, relegated to informal roadside spots and treated with lingering middle-class suspicion.

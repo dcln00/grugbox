@@ -5,6 +5,9 @@ date: 2025-07-09T21:27:00
 image: /content/kevin-nkrumah-light-and-shadow-featured.jpg
 tags: []
 category: profile
+narration:
+  src: /audio/articles/kevin-nkrumah-photography-5c3132195ea19436.mp3
+  durationSeconds: 96
 ---
 Hey everyone. If you're into photography that makes you _feel_ something, you need to know about Kevin Nkrumah. He is building whole narratives out of light and shadow, and his recent work is worth your time.
 

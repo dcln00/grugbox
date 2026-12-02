@@ -9,6 +9,9 @@ tags:
   - ghana
   - culture
 category: feature
+narration:
+  src: /audio/articles/ghanaian-design-2025-met-gala-a41e12c0fe250edf.mp3
+  durationSeconds: 149
 ---
 Hey fashion lovers. Can we just take a moment to talk about the Met Gala that just wrapped up? As always, it was the night for fashion, creative interpretations, and a whole lot of buzz. This year's theme, "Sleeping Beauties: Reawakening Fashion", came with a dress code of "The Garden of Time", and it brought out looks that had us all talking.
 

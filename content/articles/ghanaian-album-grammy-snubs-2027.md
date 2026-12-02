@@ -12,6 +12,9 @@ tags:
   - albums
   - afrobeats
 category: editorial
+narration:
+  src: /audio/articles/ghanaian-album-grammy-snubs-2027-802a1f713ca35696.mp3
+  durationSeconds: 391
 ---
 
 The 2027 Grammy nominations arrived this morning, and like clockwork, the annual debate over who got snubbed has taken over the timeline. This year, the eligibility window brought some of the most cohesive, ambitious full-length projects out of Ghana in years. I had high hopes that after years of conversation around African music at the Recording Academy, we would finally see Ghanaian albums recognized in the global fields.

@@ -11,6 +11,9 @@ tags:
   - ghana
   - screen
 category: screen
+narration:
+  src: /audio/articles/the-eyes-of-ghana-is-out-56bc107f2879071b.mp3
+  durationSeconds: 143
 ---
 
 *The Eyes of Ghana*, the 90-minute documentary directed by Ben Proudfoot, is now available to stream free on YouTube. The release bypasses subscription services entirely, arriving directly on creator Darren "IShowSpeed" Watkins Jr.'s channel under an agreement between Watkins, Proudfoot, and Barack and Michelle Obama's production banner, Higher Ground.

@@ -10,6 +10,9 @@ tags:
   - fashion
   - hip-hop
 category: feature
+narration:
+  src: /audio/articles/jude-dontoh-featured-on-kanye-west-bully-deluxe-album-4f4a8d886b55836d.mp3
+  durationSeconds: 38
 ---
 
 **Jude Dontoh**, a Ghanaian fashion designer and creative director who co-founded Tribe of God, has vocals on **“I CAN’T WAIT”**, a **Kanye West** record featuring **Ms. Lauryn Hill**. The track is on the deluxe edition of ***BULLY***.

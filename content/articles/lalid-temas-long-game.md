@@ -10,6 +10,9 @@ tags:
   - hiphop
   - ghana
 category: profile
+narration:
+  src: /audio/articles/lalid-temas-long-game-efdfc3ab07c80f47.mp3
+  durationSeconds: 106
 ---
 
 Tema has produced Sarkodie, R2Bees and Kwesi Arthur, which means every rapper who comes out of the harbour city gets measured against that list the moment they pick up a mic. **Lalid** treats it as useful pressure rather than a burden.

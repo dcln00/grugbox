@@ -10,6 +10,9 @@ tags:
   - afrofusion
   - soul
 category: profile
+narration:
+  src: /audio/articles/jubed-soil-he-came-from-84eb23115c55ce55.mp3
+  durationSeconds: 93
 ---
 
 For most of the last decade, when people outside Ghana talked about Kumasi music, they meant drill. **Jubed** is part of the correction: a vocalist signed to Enish Music who works in acoustic guitars and love songs rather than 808 slides, and who has become one of the more distinctive male voices in West African Afro-fusion without ever raising his.

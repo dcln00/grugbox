@@ -11,6 +11,9 @@ tags:
   - music
   - hiphop
 category: profile
+narration:
+  src: /audio/articles/gonaboy-norths-turn-2d1586f8411e3e60.mp3
+  durationSeconds: 107
 ---
 
 Ghanaian music has a geography problem. Accra and Kumasi take almost all of the attention, and artists from anywhere else are usually expected to move, adjust how they sound, and stop mentioning where they're from.

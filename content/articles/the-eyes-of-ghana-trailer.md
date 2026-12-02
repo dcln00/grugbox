@@ -10,6 +10,9 @@ tags:
   - ghana
   - screen
 category: screen
+narration:
+  src: /audio/articles/the-eyes-of-ghana-trailer-8e9231fd1bca4e68.mp3
+  durationSeconds: 145
 ---
 
 The first trailer for *The Eyes of Ghana* arrived online this week through DiscussingFilm. The archival documentary is directed by two-time Academy Award winner Ben Proudfoot, and it comes with an unusual pair of credits: Barack and Michelle Obama are executive producers through Higher Ground, while the streamer Darren "IShowSpeed" Watkins Jr. has a producer credit, his first on a feature film.

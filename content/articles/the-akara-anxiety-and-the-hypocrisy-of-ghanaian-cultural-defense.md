@@ -10,6 +10,9 @@ tags:
   - identity
   - language
 category: editorial
+narration:
+  src: /audio/articles/the-akara-anxiety-and-the-hypocrisy-of-ghanaian-cultural-defense-31bf6c322782e4d0.mp3
+  durationSeconds: 356
 ---
 
 Spend ten minutes on Ghanaian social media this month, or listen to the chatter in a campus cafeteria in Legon, and you will encounter a recurring wave of cultural panic.

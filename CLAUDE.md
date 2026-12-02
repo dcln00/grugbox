@@ -61,6 +61,27 @@ generated file after saving: **`articles/`** artist-plus-subject kebab-case, no 
 (the category lives in frontmatter); **`interviews/`** artist + `-interview`; **`reviews/`**
 `album-review-<artist>-<album>`; **`playlists/`** descriptive kebab-case, no prefix.
 
+### Article narration
+
+Run `npm run narration:generate -- <article-slug>` to add audio to an article under
+`content/articles/`. Set `narration.python` to the Python executable in your PDF Narrator
+environment and make FFmpeg and ffprobe available on your PATH. Generation uses Kokoro's
+`am_puck` voice and writes a versioned MP3 under `public/audio/articles/`. Review the recording,
+then commit the MP3 and article together.
+
+On a checkout that uses PDF Narrator, enable automatic narration for article commits with:
+
+```bash
+git config --local narration.python '/Volumes/dxl00/App Scripts/pdf-narrator/venv/bin/python'
+git config --local core.hooksPath .githooks
+```
+
+Use your own Python path if it differs. The hook reads staged text and requires the drive
+whenever new audio needs generation. Stage the article with `git add` and run `git commit`
+to let the hook include its MP3. Checkouts without this hook can publish articles, and a recording
+can be added later. Articles can also use a public HTTPS audio URL in `narration.src` with the
+measured length in `narration.durationSeconds`.
+
 ## App structure
 
 `srcDir` is `app/`, set explicitly in `nuxt.config.ts` (Nuxt infers it from the directory's

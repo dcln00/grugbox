@@ -7,6 +7,9 @@ tags:
   - featured
   - rapperholic
 category: feature
+narration:
+  src: /audio/articles/rapperholic-kumasi-homecoming-7c9352130a35fb66.mp3
+  durationSeconds: 363
 ---
 
 Buckle up. The **Rapperholic concert**, branded "Homecoming", is the biggest night on Ghana's hip-hop calendar, and moving it to the **Baba Yara Sports Stadium** was a statement: an unapologetic affirmation of the Ashanti Region's role in Ghanaian music and of the national love affair with the King of Rap, **Sarkodie**.

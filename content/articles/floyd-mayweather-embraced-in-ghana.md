@@ -10,6 +10,9 @@ tags:
   - bukom
   - sports
 category: feature
+narration:
+  src: /audio/articles/floyd-mayweather-embraced-in-ghana-e1ef31ab314c8a17.mp3
+  durationSeconds: 105
 ---
 Floyd Mayweather Jr. touched down in Accra on November 18, 2026, for a multi-day working tour, and the reception across the capital was immediate. Crowds trailed his convoy from Kotoka International Airport straight into the coastal enclave of Bukom, the historic home of Ghanaian boxing.
 

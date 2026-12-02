@@ -11,6 +11,9 @@ tags:
   - highlife
   - afrobeats
 category: feature
+narration:
+  src: /audio/articles/the-10-best-ghanaian-albums-of-2026-so-far-a93e1a924a30e92a.mp3
+  durationSeconds: 385
 ---
 
 For years the knock on Ghana's music industry has been that it was caught in a holding pattern between chasing quick viral hooks and recycling classic guitar riffs. But 2026 has pushed back against that fatigue. The past nine months have produced a run of cohesive, ambitious projects that demand patience and reward repeat listening.

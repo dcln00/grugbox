@@ -11,6 +11,9 @@ tags:
   - design
   - trending
 category: feature
+narration:
+  src: /audio/articles/prince-gyasi-named-martells-new-creative-partner-44217ab444005254.mp3
+  durationSeconds: 261
 ---
 
 Maison Martell has appointed Ghanaian visual artist **Prince Gyasi** as its new Creative Partner. The cognac house was founded in 1715 by Jean Martell and is the oldest of the great French cognac maisons.

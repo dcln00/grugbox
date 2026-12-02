@@ -11,6 +11,9 @@ tags:
   - ghana
 category: editorial
 video: /content/clip_01_JAZZWRLD_Live_in_Lagos_2-52_2-57.webm
+narration:
+  src: /audio/articles/sonic-sovereignty-what-south-african-house-teaches-west-africa-9b8d732d3b1368cd.mp3
+  durationSeconds: 417
 ---
 
 Step into any nightclub in Accra, Lagos or London on a Saturday night, and the pull is unmistakable. The syncopated rattle of a shaker builds tension, a warm Rhodes chord swells in the background, and then the sound system detonates: a hollow, subterranean log drum rattles your ribcage. Dancers erupt.

@@ -10,6 +10,9 @@ tags:
   - alte
   - gasoloku
 category: profile
+narration:
+  src: /audio/articles/moffy-coastal-accra-sound-2a29eab17bf0268a.mp3
+  durationSeconds: 101
 ---
 
 Accra's indigenous Ga percussion has been part of the city's street life for generations, but it has rarely been treated as pop music. **Moffy** treats it as pop music, and it turns out that was all it needed.

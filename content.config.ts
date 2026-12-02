@@ -27,6 +27,10 @@ export default defineContentConfig({
 				description: z.string(),
 				image: z.string(),
 				video: z.string().optional(),
+				narration: z.object({
+					src: z.string().regex(/^(?:\/audio\/articles\/|https:\/\/)/i),
+					durationSeconds: z.number().int().positive(),
+				}).optional(),
 				date: z.date(),
 				// Absent from older files and optional in the CMS, so the default
 				// is what keeps every query returning a usable byline.

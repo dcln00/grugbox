@@ -9,6 +9,9 @@ tags:
   - ghana
   - king-promise
 category: profile
+narration:
+  src: /audio/articles/king-promise-true-to-self-tour-86f38519f1aa6a32.mp3
+  durationSeconds: 126
 ---
 Our very own "5 Star General", King Promise, has been making some serious waves lately, and it isn't just us in Ghana who are buzzing about it. From topping charts to selling out venues across the globe, it's safe to say King Promise is officially a global phenomenon, and we couldn't be prouder.
 

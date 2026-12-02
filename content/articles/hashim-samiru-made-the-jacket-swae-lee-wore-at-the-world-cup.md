@@ -10,6 +10,9 @@ tags:
   - culture
   - design
 category: editorial
+narration:
+  src: /audio/articles/hashim-samiru-made-the-jacket-swae-lee-wore-at-the-world-cup-18525e2a55341c54.mp3
+  durationSeconds: 260
 ---
 
 Eighty thousand fans filled MetLife Stadium for the 2026 FIFA World Cup. On the temporary stage over the turf, Post Malone performed in double denim and a Stetson. Beside him, the American rapper Swae Lee wore a custom "Flower Boy" leather jacket made by the Accra designer Hashim Samiru, and the look made headlines worldwide.

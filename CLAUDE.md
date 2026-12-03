@@ -9,6 +9,7 @@ npm run dev          # the only way to preview this app locally
 npm test             # vitest run, one pass (test/**/*.spec.ts)
 npm run build        # production build → .vercel/output
 npm run generate
+npm run digest -- --slug <slug>  # render a digest draft in Resend; never sends
 npm run postinstall  # nuxt prepare; regenerates .nuxt/ and the generated tsconfigs
 ```
 
@@ -81,6 +82,29 @@ whenever new audio needs generation. Stage the article with `git add` and run `g
 to let the hook include its MP3. Checkouts without this hook can publish articles, and a recording
 can be added later. Articles can also use a public HTTPS audio URL in `narration.src` with the
 measured length in `narration.durationSeconds`.
+
+## Newsletter digest
+
+`emails/digest.html` is the source shell for the weekly digest. It is plain HTML (not Pug),
+uses a 600px table layout with inline CSS, and carries `{{TOKEN}}` placeholders. Leave the
+triple-brace tokens (`{{{FIRST_NAME|there}}}`, `{{{RESEND_UNSUBSCRIBE_URL}}}`) alone; Resend
+substitutes those at send time.
+
+`npm run digest -- --slug <article-slug>` renders one article into a draft: it reads the
+frontmatter, writes a 1072×715 JPEG under 100KB to `public/email/`, fills the template,
+HEAD-checks that the image is live on production, and creates a Resend broadcast **draft** on
+the `General` segment. It never sends. `--dry-run` stops after writing
+`emails/build/<slug>.html` (gitignored); `--intro`, `--kicker`, `--alt`, `--cta` and `--date`
+override the defaults.
+
+Email images live in `public/email/`, not `public/content/` — the latter is the CMS media
+folder. The masthead uses `public/brand/grugbox-logo-white-on-black.png`, rasterised from
+`app/utils/logo.ts`; email clients strip SVG, and the baked-in black plate keeps the wordmark
+visible when a dark-mode client lightens the header.
+
+Resend notes: **sent broadcasts cannot be deleted** (only drafts and scheduled ones), so test
+layout with a transactional email (`send-email`) against `sup@niiaryeh.com` rather than sending
+another broadcast. The API key needs contact write **and** broadcast access.
 
 ## App structure
 
@@ -175,11 +199,15 @@ Read those before editing. What follows is only what is easy to break from outsi
 
 `server/` is outside `srcDir` and holds only API routes and middleware:
 
-- `api/subscribe.post.ts` — the newsletter backend. Forwards to a Google Apps Script webhook
-  (`GOOGLE_APPS_SCRIPT_URL`) both as query params and a JSON body so either style works, and returns
-  `ok: true` with a warning rather than failing when the URL is unset, so the form still succeeds
-  in local dev. The `setDefaultResultOrder('ipv4first')` is deliberate, not cruft — it works around
-  IPv6 resolution trouble reaching Google.
+- `api/subscribe.post.ts` — the newsletter backend. Creates a Resend contact directly (`POST
+  /contacts`) with the email, the split first/last name, an explicit `unsubscribed: false`, the
+  `General` segment and the edition topics chosen on the form. The free plan allows only three
+  segments, so editions are **topics**, not segments — `server/utils/newsletter.ts` holds the
+  segment and topic IDs and the pure parsing helpers. A duplicate contact (Resend answers 409) is
+  treated as fresh consent: it clears a previous global unsubscribe, re-applies the topics and
+  re-adds the segment membership. The `setDefaultResultOrder('ipv4first')` is deliberate, not
+  cruft — it works around IPv6 resolution trouble reaching Resend. With `RESEND_API_KEY` unset it
+  fails loudly with a 503 in production but returns success in dev so the form stays previewable.
 - `api/workspace/*` — login, logout and session. `session.get.ts` is deliberately reachable without
   a session, because the client middleware must ask before it knows whether to redirect; it reports
   booleans and nothing else. Logout is POST so a link or image tag cannot trigger it.
@@ -188,21 +216,21 @@ Read those before editing. What follows is only what is easy to break from outsi
   the slug server-side, and emails to `careers@grugbox.world` through the Resend REST API
   (`RESEND_API_KEY`) — no SDK, just `$fetch`. Sender is `noreply@grugbox.world` with the applicant
   as `reply_to`, so replying in Zoho answers them. Three behaviours worth not "fixing" by accident:
-  it **requires** a token whenever a Turnstile secret is configured (unlike `subscribe.post.ts`,
-  which skips verification when the token is absent), it refuses to skip the action/hostname
-  assertions except for Cloudflare's documented test secrets, and it **fails loudly** with a 503
-  when `RESEND_API_KEY` is unset rather than reporting success — telling an applicant their
-  application was received when nothing was sent is the worse failure.
+  it **requires** a token whenever a Turnstile secret is configured, it refuses to skip the
+  action/hostname assertions except for Cloudflare's documented test secrets, and it **fails
+  loudly** with a 503 when `RESEND_API_KEY` is unset rather than reporting success — telling an
+  applicant their application was received when nothing was sent is the worse failure.
 
-`GOOGLE_APPS_SCRIPT_URL`, `WORKSPACE_PASSWORD` and `RESEND_API_KEY` are read through
-`runtimeConfig` and are **server-only** — no `NUXT_PUBLIC_` prefix, nothing exposed to the client.
-The Resend key is sending-only and scoped to the `grugbox.world` domain.
+`WORKSPACE_PASSWORD` and `RESEND_API_KEY` are read through `runtimeConfig` and are **server-only** —
+no `NUXT_PUBLIC_` prefix, nothing exposed to the client. The Resend key needs **contact write**
+access for the newsletter form and **broadcast access** for the digest script, not just sending.
 
 ## Testing
 
 `npm test` runs Vitest (`vitest.config.ts`, standalone — `environment: 'node'`, no Nuxt plugin, no
 jsdom) over `test/**/*.spec.ts`. **Only pure functions are covered, by design:** the workspace
-utilities, `server/utils/workspaceAuth.ts` and `server/utils/volunteerApplication.ts`. Nothing under
+utilities, `server/utils/workspaceAuth.ts`, `server/utils/volunteerApplication.ts`,
+`server/utils/newsletter.ts` and `scripts/digest/lib.mjs`. Nothing under
 test imports Vue, Nuxt or Nitro, and the config comment says so explicitly.
 
 That means no `.vue` file, no composable, no API route and no middleware is covered, and a test

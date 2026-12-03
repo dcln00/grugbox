@@ -111,7 +111,6 @@ export default defineNuxtConfig({
 		addValidateEndpoint: true,
 	},
 	runtimeConfig: {
-		googleAppsScriptUrl: process.env.GOOGLE_APPS_SCRIPT_URL || '',
 		resendApiKey: process.env.RESEND_API_KEY || '',
 		workspacePassword: process.env.WORKSPACE_PASSWORD || '',
 		turnstile: {

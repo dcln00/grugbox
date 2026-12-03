@@ -8,6 +8,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "digest": "node scripts/digest/build.mjs",
     "generate": "nuxt generate",
     "narration:generate": "node scripts/narration/generate.mjs",
     "preview": "nuxt preview",

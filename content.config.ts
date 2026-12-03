@@ -26,6 +26,8 @@ export default defineContentConfig({
 				}),
 				description: z.string(),
 				image: z.string(),
+				imageCredit: z.string().optional(),
+				imageCreditUrl: z.string().url().regex(/^https?:\/\//i).optional(),
 				video: z.string().optional(),
 				narration: z.object({
 					src: z.string().regex(/^(?:\/audio\/articles\/|https:\/\/)/i),

@@ -80,7 +80,10 @@ article#article(v-if="post")
 					div(class="relative aspect-3/2 lg:aspect-16/10 overflow-hidden bg-zinc-100")
 						video(v-if="isVideo(post.video || post.image)" :src="post.video || post.image" :poster="!isVideo(post.image) ? post.image : undefined" autoplay loop muted playsinline class="w-full h-full object-cover object-center select-none pointer-events-none")
 						NuxtImg(v-else :src="post.image" alt="featured image" class="w-full h-full object-cover object-center select-none pointer-events-none")
-						span(class="absolute bottom-3 right-3 text-[9px] uppercase tracking-widest text-white/80 bg-black/50 px-2 py-0.5 backdrop-blur-xs") Grugbox Media
+						span(class="absolute bottom-3 right-3 text-[9px] uppercase tracking-widest text-white/80 bg-black/50 px-2 py-0.5 backdrop-blur-xs")
+							span(v-if="post.imageCredit") {{ 'credit: ' }}
+							a(v-if="post.imageCredit && post.imageCreditUrl" :href="post.imageCreditUrl" class="underline") {{ post.imageCredit }}
+							template(v-else) {{ post.imageCredit || 'Grugbox Media' }}
 
 					//- Floating Share Icons + Article Content
 					div(class="flex flex-col md:flex-row gap-6 lg:gap-10 items-start")

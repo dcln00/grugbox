@@ -39,6 +39,8 @@ collections:
           - Grugbox
           - Nii Aryeh
       - { label: 'Featured Image', name: 'image', widget: 'image', required: false }
+      - { label: 'Featured Image Credit', name: 'imageCredit', widget: 'string', required: false }
+      - { label: 'Featured Image Credit URL', name: 'imageCreditUrl', widget: 'string', required: false }
       - { label: 'Tags', name: 'tags', widget: 'list', required: false, hint: 'Add tags like trending, lifestyle, etc..',}
       - label: 'Category'
         name: 'category'

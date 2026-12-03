@@ -149,5 +149,5 @@ div#submissions-page
 							) submissions@grugbox.world
 
 				//- Right Column: Sidebar Aside
-				SidebarAside(:limit="4" ad-url="https://wa.me/message/DRVWF7ABBNUTL1")
+				SidebarAside(:limit="4" ad-url="https://wa.me/message/DRVWF7ABBNUTL1" show-socials)
 </template>

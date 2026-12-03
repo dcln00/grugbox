@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import MoreContent from '~/components/MoreContent.vue'
+
 const route = useRoute()
 
 const formatSlug = computed(() => {
@@ -14,17 +16,25 @@ if (!post.value) {
   throw createError({ status: 404, statusText: 'Article not found', fatal: true })
 }
 
-const { data: allArticles } = await useAsyncData('sidebar-popular-articles', () => {
+const POPULAR_POST_COUNT = 3
+const MORE_STORY_COUNT = 3
+
+const { data: allArticles } = await useAsyncData('article-recommendations', () => {
   return queryCollection('articles')
-	.select('title', 'path', 'image', 'video', 'date', 'category', 'tags')
+	.select('title', 'path', 'image', 'video', 'date', 'category', 'tags', 'author')
 	.order('date', 'DESC')
-	.limit(6)
+	.limit(POPULAR_POST_COUNT + MORE_STORY_COUNT + 1)
 	.all()
 })
 
-const popularPosts = computed(() => {
-  return allArticles.value?.filter(item => item.path !== post.value?.path).slice(0, 3) ?? []
+const otherArticles = computed(() => {
+  return (allArticles.value ?? [])
+    .filter(item => item.path !== post.value?.path)
+    .slice(0, POPULAR_POST_COUNT + MORE_STORY_COUNT)
 })
+
+const popularPosts = computed(() => otherArticles.value.slice(0, POPULAR_POST_COUNT))
+const moreStories = computed(() => otherArticles.value.slice(-MORE_STORY_COUNT))
 
 const primaryTag = (tags?: string[] | null): string => tags?.find(tag => tag !== 'trending') ?? ''
 
@@ -123,4 +133,9 @@ article#article(v-if="post")
 
 					//- 336 x 280 Ad Banner
 					AdBox(image="/ads/byar-ad.jpg" url="https://wa.me/message/DRVWF7ABBNUTL1")
+
+					//- Social platforms
+					FindUsOn
+
+	MoreContent(title="More Stories" :items="moreStories")
 </template>

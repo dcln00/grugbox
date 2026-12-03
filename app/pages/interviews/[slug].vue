@@ -120,4 +120,7 @@ article#article(v-if="post")
 
 					//- 336 x 280 Ad Banner
 					AdBox(image="/ads/byar-ad.jpg" url="https://wa.me/message/DRVWF7ABBNUTL1")
+
+					//- Social platforms
+					FindUsOn
 </template>

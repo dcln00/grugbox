@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import MoreContent from '~/components/MoreContent.vue'
+
 const route = useRoute()
 
 const formatSlug = computed(() => {
@@ -14,21 +16,25 @@ if (!post.value) {
   throw createError({ status: 404, statusText: 'Review not found', fatal: true })
 }
 
-const { data: allReviews } = await useAsyncData('sidebar-top-reviews', () => {
+const { data: allReviews } = await useAsyncData('review-recommendations', () => {
   return queryCollection('reviews')
-	.select('title', 'path', 'image', 'date', 'tags', 'score')
+	.select('title', 'path', 'image', 'date', 'tags', 'score', 'author')
 	.all()
 })
 
 const TOP_REVIEW_COUNT = 4
+const MORE_REVIEW_COUNT = 3
 const UNSCORED = -1
 
-const topReviews = computed(() => {
+const otherReviews = computed(() => {
   return (allReviews.value ?? [])
     .filter(item => item.path !== post.value?.path)
     .sort((a, b) => (b.score ?? UNSCORED) - (a.score ?? UNSCORED))
-    .slice(0, TOP_REVIEW_COUNT)
+    .slice(0, TOP_REVIEW_COUNT + MORE_REVIEW_COUNT)
 })
+
+const topReviews = computed(() => otherReviews.value.slice(0, TOP_REVIEW_COUNT))
+const moreReviews = computed(() => otherReviews.value.slice(-MORE_REVIEW_COUNT))
 
 const leadReview = computed(() => topReviews.value[0])
 const rankedReviews = computed(() => topReviews.value.slice(1))
@@ -260,4 +266,9 @@ article#article(v-if="post")
 
 					//- 336 x 280 Ad Banner
 					AdBox(image="/ads/byar-ad.jpg" url="https://wa.me/message/DRVWF7ABBNUTL1")
+
+					//- Social platforms
+					FindUsOn
+
+	MoreContent(title="More Reviews" :items="moreReviews")
 </template>

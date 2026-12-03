@@ -5,6 +5,7 @@ const props = withDefaults(
 		count?: number
 		title?: string
 		showAd?: boolean
+		showSocials?: boolean
 		adImage?: string
 		adUrl?: string
 	}>(),
@@ -12,6 +13,7 @@ const props = withDefaults(
 		limit: 4,
 		title: 'Recent Posts',
 		showAd: true,
+		showSocials: false,
 		adImage: '/ads/byar-ad2.jpg',
 		adUrl: '',
 	}
@@ -58,4 +60,7 @@ aside(class="lg:col-span-4 flex flex-col gap-10 lg:sticky lg:top-24 self-start")
 
 	//- 336 x 280 Ad Banner
 	AdBox(v-if="showAd" :image="adImage" :url="adUrl")
+
+	//- Social platforms
+	FindUsOn(v-if="showSocials")
 </template>

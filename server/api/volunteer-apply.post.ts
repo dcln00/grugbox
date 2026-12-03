@@ -1,6 +1,7 @@
 import { setDefaultResultOrder } from 'node:dns'
 
 import { getVolunteerRole } from '../../app/utils/volunteer'
+import { describeFetchFailure } from '../utils/httpFailure'
 
 // Reaching Resend over IPv6 is unreliable from some hosts — same workaround as
 // `subscribe.post.ts`.
@@ -17,33 +18,6 @@ interface TurnstileVerification {
 	action?: string
 	hostname?: string
 	'error-codes'?: string[]
-}
-
-interface FetchFailure {
-	status?: number
-	statusText?: string
-	message?: string
-}
-
-/**
- * Builds a log line from a failed `$fetch` without handing the error object
- * itself to the logger.
- *
- * ofetch attaches `options` to its errors, so `options.headers` holds the
- * Resend `Authorization` header and, on the Turnstile call, `options.body`
- * holds the Turnstile secret. Those properties are non-enumerable, which keeps
- * them out of a plain `console.error(error)` — but any sink that walks own
- * property names would pick them up. Status and the service's own message are
- * enough to act on.
- */
-function describeFetchFailure(error: unknown): string {
-	if (!error || typeof error !== 'object') {
-		return String(error)
-	}
-
-	const { status, statusText, message } = error as FetchFailure
-
-	return [`status ${status ?? 'unknown'}`, statusText, message].filter(Boolean).join(' — ')
 }
 
 /**
@@ -66,9 +40,8 @@ async function verifyToken(event: H3Event, token: string): Promise<TurnstileVeri
 /**
  * Verifies the Turnstile token whenever a secret is configured.
  *
- * Stricter than `subscribe.post.ts` on purpose: that route skips verification
- * when the token is absent, which leaves it open to anyone who simply omits the
- * field. Here a configured secret means a token is required.
+ * The same rule as `subscribe.post.ts`: a configured secret means a token is
+ * required, so a request that simply omits the field cannot skip the challenge.
  */
 async function assertHumanSubmission(event: H3Event, rawToken: unknown): Promise<void> {
 	const config = useRuntimeConfig(event)

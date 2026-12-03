@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  Grugbox Digest — reusable email shell.
+
+  How to use:
+  - Replace every double-brace placeholder with the issue content. Leave the triple-brace
+    {{{FIRST_NAME|there}}} and {{{RESEND_UNSUBSCRIBE_URL}}} tokens alone; Resend
+    substitutes those at send time and double-brace tokens pass through untouched.
+  - {{INTRO}} and the story fields are text. Escape them before inserting, then
+    turn line breaks into <br> if the copy uses them.
+  - The story card has an image slot at the top (3:2, e.g. 1440x960). Remove
+    the image <tr> for a text-only story. Keep the alt text descriptive; it is
+    what shows when a client blocks images.
+  - Use an email-sized image, not the original: 1072x715 JPEG under 100KB,
+    saved under public/email/ as <slug>-featured-email.jpg. Featured photos are
+    often 400KB+. Keep these out of public/content, which is the CMS media
+    folder and should only hold what editors upload.
+  - The CTA row is optional. If an issue has no call to action, delete the whole
+    <tr> rather than shipping an empty button.
+  - Set preview text in Resend. This file deliberately has no hidden preheader,
+    so the configured preview text is the only thing inboxes show.
+  - Fonts are progressive enhancement. Apple Mail and iOS load Roboto from
+    Google Fonts; Gmail and Outlook desktop ignore the link and fall back to
+    Arial/Helvetica. Never rely on the web font for layout or legibility.
+  - The <style> block exists only for dark-mode overrides: it pins the
+    masthead black so the white logo stays visible. Do not use it for layout.
+  - If you render this HTML, do not switch the broadcast to Resend's visual
+    editor afterwards — converting HTML to TipTap is lossy.
+  - The masthead uses /brand/grugbox-logo-white-on-black.png, rasterised from
+    app/utils/logo.ts (620x192, displayed at 155x48). The black plate is baked
+    in, so the wordmark stays visible even when a client lightens the header.
+    Email clients strip SVG, so the PNG is required.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>The Grugbox Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style type="text/css">
+	:root { color-scheme: light only; supported-color-schemes: light only; }
+
+	/* Dark-mode clients: keep the masthead black. The logo PNG carries its own
+	   black plate, so the wordmark stays visible even if a client ignores this
+	   and lightens the header. Outlook.com uses data-ogsc/data-ogsb. */
+	@media (prefers-color-scheme: dark) {
+		.email-masthead { background-color: #000000 !important; }
+	}
+	[data-ogsc] .email-masthead,
+	[data-ogsb] .email-masthead { background-color: #000000 !important; }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
+<tr>
+<td align="center" style="padding-top:24px;padding-bottom:24px;padding-left:16px;padding-right:16px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;">
+
+<!-- Masthead -->
+<tr>
+<td bgcolor="#000000" align="center" class="email-masthead" style="background-color:#000000;padding-top:32px;padding-bottom:28px;padding-left:32px;padding-right:32px;">
+<img src="https://grugbox.world/brand/grugbox-logo-white-on-black.png" width="155" height="48" alt="Grugbox" align="center" class="email-logo" border="0" style="display:block;margin-left:auto;margin-right:auto;border:0;width:155px;height:48px;">
+<p style="margin:16px 0 0;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.4;color:#a1a1aa;letter-spacing:1px;text-transform:uppercase;text-align:center;">{{ISSUE_DATE}}</p>
+</td>
+</tr>
+
+<!-- Optional hero image: uncomment and supply a 3:2 crop, 1072x716 at 2x.
+<tr>
+<td style="padding:0;">
+<img src="{{HERO_IMAGE_URL}}" width="600" height="400" alt="{{HERO_ALT}}" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+</td>
+</tr>
+-->
+
+<!-- Intro -->
+<tr>
+<td style="padding-top:32px;padding-left:32px;padding-right:32px;">
+<p style="margin:0 0 16px;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#18181b;">Hi {{{FIRST_NAME|there}}},</p>
+<p style="margin:0;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#18181b;">{{INTRO}}</p>
+</td>
+</tr>
+
+<!-- Stories -->
+<tr>
+<td style="padding-top:28px;padding-left:32px;padding-right:32px; padding-bottom:8px">
+<p style="margin:0;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.4;color:#991b1b;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;">In this issue</p>
+</td>
+</tr>
+
+<tr>
+<td style="padding-left:32px;padding-right:32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding-top:20px;padding-bottom:0;border-top-width:1px;border-top-style:solid;border-top-color:#e4e4e7;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="padding-bottom:16px;">
+<img src="{{STORY_IMAGE_URL}}" width="536" height="357" alt="{{STORY_IMAGE_ALT}}" border="0" style="display:block;width:100%;max-width:536px;height:auto;border:0;">
+</td>
+</tr>
+<tr>
+<td>
+<p style="margin:0 0 6px;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.4;color:#991b1b;letter-spacing:1px;text-transform:uppercase;font-weight:bold;">{{STORY_KICKER}}</p>
+<p style="margin:0 0 8px;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;line-height:1.35;font-weight:bold;">
+<a href="{{STORY_URL}}" style="color:#18181b;text-decoration:none;">{{STORY_TITLE}}</a>
+</p>
+<p style="margin:0;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.6;color:#52525b;">{{STORY_DEK}}</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Optional CTA: delete this whole <tr> if the issue has no call to action. -->
+<tr>
+<td align="center" style="padding-top:28px;padding-bottom:28px;padding-left:32px;padding-right:32px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td bgcolor="#991b1b" align="center" style="background-color:#991b1b;padding-top:14px;padding-bottom:14px;padding-left:24px;padding-right:24px;">
+<a href="{{CTA_URL}}" style="font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.4;color:#ffffff;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-weight:bold;display:inline-block;">{{CTA_LABEL}}</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- Footer -->
+<tr>
+<td style="padding-top:32px;padding-bottom:28px;padding-left:32px;padding-right:32px;border-top-width:1px;border-top-style:solid;border-top-color:#e4e4e7;">
+<p style="margin:0 0 8px;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#71717a;">
+You are receiving this because you subscribed at <a href="https://grugbox.world/newsletter" style="color:#71717a;text-decoration:underline;">grugbox.world</a>.
+</p>
+<p style="margin:0 0 16px;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;">
+<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#991b1b;text-decoration:underline;">Unsubscribe</a>
+</p>
+<p style="margin:0;font-family:'Google Sans',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.5;color:#a1a1aa;letter-spacing:1px;text-transform:uppercase;">
+<a href="https://www.instagram.com/grugbox.wrld" style="color:#71717a;text-decoration:none;">Instagram</a>
+&nbsp;&middot;&nbsp;
+<a href="https://x.com/grugboxworld" style="color:#71717a;text-decoration:none;">X</a>
+&nbsp;&middot;&nbsp;
+<a href="https://www.tiktok.com/@grugbox" style="color:#71717a;text-decoration:none;">TikTok</a>
+</p>
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

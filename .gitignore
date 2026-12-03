@@ -21,6 +21,9 @@ logs
 .agents
 scratchpad.txt
 
+# Rendered digest output
+emails/build/
+
 # Local env files
 .env
 .env.*
